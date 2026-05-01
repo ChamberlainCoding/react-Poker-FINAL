@@ -1,0 +1,151 @@
+/* =====================================================
+   quiz.css  — original rules + feedback additions
+===================================================== */
+
+.quiz-page-wrapper {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+.quiz-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 80vh;
+}
+
+.quiz-box p {
+  color: black;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* Progress line */
+.quiz-progress {
+  font-size: 14px !important;
+  color: #888 !important;
+  margin-bottom: 4px !important;
+}
+
+/* ---- Option layout ---- */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;               /* gap handled per-wrapper so tooltip sits tight */
+  width: 100%;
+}
+
+.quiz-option-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  margin: 4px 0;
+}
+
+/* ---- Base button (unchanged look) ---- */
+.quiz-box button {
+  width: 200px;
+  margin: 0;            /* margin now on wrapper */
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1f9d55;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+.quiz-box button:hover:not(:disabled) {
+  transform: scale(1.05);
+  background-color: #28c76f;
+}
+
+.quiz-box button:disabled {
+  cursor: default;
+}
+
+.quiz-box h2 {
+  color: white;
+}
+
+.quiz-box h1 {
+  color: white !important;
+}
+
+/* ---- Feedback button states ---- */
+.btn-correct {
+  background-color: #28c76f !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 0 10px rgba(40, 199, 111, 0.7);
+}
+
+.btn-wrong {
+  background-color: #ea5455 !important;
+  animation: shake 0.35s ease;
+}
+
+.btn-dimmed {
+  opacity: 0.38 !important;
+  background-color: #1f9d55 !important;
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+/* ---- Feedback banner (above buttons) ---- */
+.feedback-banner {
+  font-size: 15px;
+  font-weight: bold;
+  padding: 6px 18px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  animation: fadeIn 0.2s ease;
+}
+
+.feedback-correct {
+  background-color: rgba(40, 199, 111, 0.18);
+  color: #1f9d55;
+  border: 1px solid #28c76f;
+}
+
+.feedback-wrong {
+  background-color: rgba(234, 84, 85, 0.15);
+  color: #c0392b;
+  border: 1px solid #ea5455;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Wrong-answer tooltip sliding out below button ---- */
+.wrong-tooltip {
+  font-size: 12px;
+  color: #c0392b;
+  background: rgba(234, 84, 85, 0.1);
+  border: 1px solid #ea5455;
+  border-radius: 6px;
+  padding: 4px 10px;
+  margin-top: 3px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

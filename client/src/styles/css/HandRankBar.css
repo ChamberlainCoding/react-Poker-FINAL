@@ -1,0 +1,88 @@
+/*Liar Bar side*/
+.handRank-SideBar-Container{
+  display: flex;
+}
+
+.handRank-SideBar-HandTitles{   
+  
+  color: lightgoldenrodyellow;
+  text-align: left;
+  width: 25%;
+  border: 4px solid rgb(255, 0, 0);
+  background:rgb(66, 0, 0);
+  display: flex;
+  flex-direction: column;
+  margin-left: 5px;
+  box-shadow: 0 0.5rem 1rem rgb(0, 0, 0, 0.8);
+}
+
+.handrank-SideBar-Images{
+  border-radius: 10px; 
+  max-width: 180px;  
+  height: 25px;      
+  padding: 2px;
+  object-fit: cover; 
+  align-items: center;
+  border: 1px solid white;
+  box-shadow: 0 0.5rem 1rem rgb(0, 0, 0, 0.666);
+  margin: 1px;
+
+}
+
+.handrank-SideBar-ImageWrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.handRank-SideBar-Text{
+  background-color: #000000;
+  padding-left: 2%;
+  width: 100%;
+  margin-bottom: 1px;
+  display: flex;
+  align-items: left;
+  text-align: left;
+  flex-direction: column;
+}
+
+
+.handRank-SideBar-Container:hover{
+  transform: translateY(-3px);
+  transition: 0.2s;
+  border: 2.5px solid #ff0000; 
+}
+
+.handRank-SideBar-Text:hover{
+  background-color: lightyellow;
+  color: #000000;
+}
+
+.handRank-SideBar-Title{
+  margin: 0;
+  margin-top: 3px;
+}
+
+.handRank-SideBar-BigTitle{
+  margin: 0;
+  margin-top: 3px;
+  text-align: center;
+  cursor: pointer;
+  
+}
+
+.handRank-SideBar-Description{
+  margin: 0;
+  margin-top: 3px;
+  font-size: smaller;
+}
+
+.dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.dropdown.open {
+  max-height: 800px; /* increase if needed */
+}
